@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk_UA\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "Використовуйте приватний репозиторій: файли конфігурації можуть містити внутрішні адреси та секрети, записані в директивах. Копіювання йде в один бік, нічого з репозиторію не застосовується до nginx."
+
+msgid "Repository URL"
+msgstr "URL репозиторію"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git або git@host:owner/repository.git для SSH."
+
+msgid "Branch"
+msgstr "Гілка"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "Створюється під час першого копіювання, якщо її немає."
+
+msgid "Folder"
+msgstr "Тека"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "Тека в репозиторії. Для кожного сервера вкажіть свою, наприклад servers/web-1 або servers/{hostname}. Інший вміст репозиторію не змінюється."
+
+msgid "User name (HTTPS)"
+msgstr "Ім'я користувача (HTTPS)"
+
+msgid "Access token (HTTPS)"
+msgstr "Токен доступу (HTTPS)"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "Потрібен лише доступ на запис до вмісту цього репозиторію."
+
+msgid "SSH private key"
+msgstr "Закритий ключ SSH"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "Вставте файл ключа повністю. Використовуйте окремий ключ і додайте його відкриту частину до репозиторію як ключ розгортання з правом запису."
+
+msgid "SSH key passphrase"
+msgstr "Парольна фраза ключа SSH"
+
+msgid "SSH host key"
+msgstr "Ключ хоста SSH"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "Підтверджує, що це потрібний сервер. Введіть відбиток SHA256 або рядок known_hosts, опубліковані власником сервера. Залиште поле порожнім і натисніть «Тест», щоб побачити відбиток сервера, а потім порівняйте їх."
+
+msgid "CA certificate (HTTPS)"
+msgstr "Сертифікат ЦС (HTTPS)"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "Лише для сервера із сертифікатом приватного центру сертифікації, у форматі PEM."
+
+msgid "Back up after changes"
+msgstr "Копіювати після змін"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "Приблизно через десять секунд після збереження сайту або перезавантаження nginx. Зміни, зроблені разом, потрапляють в один коміт."
+
+msgid "Schedule"
+msgstr "Розклад"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "Вираз cron із п'яти полів або інтервал, наприклад @every 30m. Знаходить зміни, зроблені поза Nginx UI. Залиште порожнім, щоб вимкнути."
+
+msgid "Commit author name"
+msgstr "Ім'я автора коміту"
+
+msgid "Commit author email"
+msgstr "Ел. пошта автора коміту"
+
+msgid "Git backup failed"
+msgstr "Збій резервного копіювання в Git"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "Конфігурацію nginx не збережено. %{reason}"
+
+msgid "Git backup works again"
+msgstr "Резервне копіювання в Git знову працює"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "Конфігурацію nginx збережено в %{repository}."
+
+msgid "Git backup is set up"
+msgstr "Резервне копіювання в Git налаштовано"
+
+msgid "Files left out of the Git backup"
+msgstr "Файли, що не ввійшли до копії в Git"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "Цих файлів немає в репозиторії: %{files}"

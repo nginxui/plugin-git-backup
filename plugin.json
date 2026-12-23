@@ -1,0 +1,292 @@
+{
+  "id": "com.nginxui.git-backup",
+  "name": "Git Backup",
+  "version": "1.0.0",
+  "description": "Keep the nginx configuration in a Git repository, with a commit for every change.",
+  "i18n": {
+    "ar": {
+      "name": "نسخ احتياطي إلى Git",
+      "description": "احتفظ بإعدادات nginx في مستودع Git، مع إيداع لكل تغيير.",
+      "permission_reasons": {
+        "nginx.config.read": "لقراءة ملفات الإعدادات التي تُودَع في مستودعك. لا تُضمَّن المفاتيح الخاصة ولا ملفات كلمات المرور أبدًا.",
+        "network": "للاتصال بخادم Git الذي تدخله، ولا شيء سواه.",
+        "cron": "لتشغيل النسخ الاحتياطي وفق الجدول الذي تحدده.",
+        "notify": "لإعلامك عند فشل النسخ الاحتياطي، وعند عودته للعمل، وبالملفات المستبعدة."
+      }
+    },
+    "de_DE": {
+      "name": "Git-Backup",
+      "description": "Bewahrt die nginx-Konfiguration in einem Git-Repository auf, mit einem Commit für jede Änderung.",
+      "permission_reasons": {
+        "nginx.config.read": "Um die Konfigurationsdateien zu lesen, die in Ihr Repository übernommen werden. Private Schlüssel und Passwortdateien sind nie dabei.",
+        "network": "Um sich mit dem von Ihnen angegebenen Git-Server zu verbinden, und mit nichts anderem.",
+        "cron": "Um das Backup nach Ihrem Zeitplan auszuführen.",
+        "notify": "Um Ihnen mitzuteilen, wenn ein Backup fehlschlägt, wieder funktioniert oder Dateien ausgelassen werden."
+      }
+    },
+    "es": {
+      "name": "Copia de seguridad en Git",
+      "description": "Guarda la configuración de nginx en un repositorio Git, con un commit por cada cambio.",
+      "permission_reasons": {
+        "nginx.config.read": "Para leer los archivos de configuración que se guardan en su repositorio. Las claves privadas y los archivos de contraseñas nunca se incluyen.",
+        "network": "Para conectarse al servidor Git que usted indique, y a ningún otro.",
+        "cron": "Para ejecutar la copia de seguridad con la programación que defina.",
+        "notify": "Para avisarle cuando una copia falla, cuando vuelve a funcionar y qué archivos se omiten."
+      }
+    },
+    "fr_FR": {
+      "name": "Sauvegarde Git",
+      "description": "Conserve la configuration nginx dans un dépôt Git, avec un commit pour chaque modification.",
+      "permission_reasons": {
+        "nginx.config.read": "Pour lire les fichiers de configuration enregistrés dans votre dépôt. Les clés privées et les fichiers de mots de passe ne sont jamais inclus.",
+        "network": "Pour se connecter au serveur Git que vous indiquez, et à rien d'autre.",
+        "cron": "Pour lancer la sauvegarde selon la planification que vous définissez.",
+        "notify": "Pour vous signaler l'échec d'une sauvegarde, son rétablissement et les fichiers exclus."
+      }
+    },
+    "it_IT": {
+      "name": "Backup su Git",
+      "description": "Conserva la configurazione di nginx in un repository Git, con un commit per ogni modifica.",
+      "permission_reasons": {
+        "nginx.config.read": "Per leggere i file di configurazione salvati nel repository. Le chiavi private e i file delle password non vengono mai inclusi.",
+        "network": "Per connettersi al server Git indicato, e a nient'altro.",
+        "cron": "Per eseguire il backup secondo la pianificazione impostata.",
+        "notify": "Per avvisare quando un backup non riesce, quando torna a funzionare e quali file sono esclusi."
+      }
+    },
+    "ja_JP": {
+      "name": "Git バックアップ",
+      "description": "nginx の設定を Git リポジトリに保存し、変更のたびにコミットします。",
+      "permission_reasons": {
+        "nginx.config.read": "リポジトリにコミットする設定ファイルを読み取ります。秘密鍵とパスワードファイルは決して含まれません。",
+        "network": "入力した Git サーバーにのみ接続します。",
+        "cron": "設定したスケジュールでバックアップを実行します。",
+        "notify": "バックアップの失敗、復旧、除外されたファイルをお知らせします。"
+      }
+    },
+    "ko_KR": {
+      "name": "Git 백업",
+      "description": "nginx 설정을 Git 저장소에 보관하고 변경할 때마다 커밋합니다.",
+      "permission_reasons": {
+        "nginx.config.read": "저장소에 커밋할 설정 파일을 읽습니다. 개인 키와 비밀번호 파일은 절대 포함되지 않습니다.",
+        "network": "입력한 Git 서버에만 연결합니다.",
+        "cron": "설정한 일정에 따라 백업을 실행합니다.",
+        "notify": "백업 실패, 복구, 제외된 파일을 알려 드립니다."
+      }
+    },
+    "pt_PT": {
+      "name": "Cópia de segurança em Git",
+      "description": "Guarda a configuração do nginx num repositório Git, com um commit por cada alteração.",
+      "permission_reasons": {
+        "nginx.config.read": "Para ler os ficheiros de configuração guardados no seu repositório. As chaves privadas e os ficheiros de palavras-passe nunca são incluídos.",
+        "network": "Para se ligar ao servidor Git que indicar, e a mais nenhum.",
+        "cron": "Para executar a cópia de segurança no agendamento que definir.",
+        "notify": "Para o avisar quando uma cópia falha, quando volta a funcionar e que ficheiros ficam de fora."
+      }
+    },
+    "ru_RU": {
+      "name": "Резервное копирование в Git",
+      "description": "Хранит конфигурацию nginx в репозитории Git и создаёт коммит при каждом изменении.",
+      "permission_reasons": {
+        "nginx.config.read": "Чтобы читать файлы конфигурации, которые сохраняются в вашем репозитории. Закрытые ключи и файлы паролей никогда не включаются.",
+        "network": "Чтобы подключаться к указанному вами серверу Git и ни к чему другому.",
+        "cron": "Чтобы запускать резервное копирование по заданному вами расписанию.",
+        "notify": "Чтобы сообщать о сбое резервного копирования, его восстановлении и пропущенных файлах."
+      }
+    },
+    "tr_TR": {
+      "name": "Git Yedekleme",
+      "description": "nginx yapılandırmasını bir Git deposunda saklar ve her değişiklik için bir commit oluşturur.",
+      "permission_reasons": {
+        "nginx.config.read": "Deponuza kaydedilen yapılandırma dosyalarını okumak için. Özel anahtarlar ve parola dosyaları asla dahil edilmez.",
+        "network": "Yalnızca girdiğiniz Git sunucusuna bağlanmak için.",
+        "cron": "Yedeklemeyi belirlediğiniz zamanlamaya göre çalıştırmak için.",
+        "notify": "Yedekleme başarısız olduğunda, yeniden çalıştığında ve hangi dosyaların dışarıda bırakıldığını bildirmek için."
+      }
+    },
+    "uk_UA": {
+      "name": "Резервне копіювання в Git",
+      "description": "Зберігає конфігурацію nginx у репозиторії Git і створює коміт після кожної зміни.",
+      "permission_reasons": {
+        "nginx.config.read": "Щоб читати файли конфігурації, які зберігаються у вашому репозиторії. Закриті ключі та файли паролів ніколи не включаються.",
+        "network": "Щоб підключатися до вказаного вами сервера Git і ні до чого іншого.",
+        "cron": "Щоб запускати резервне копіювання за вказаним вами розкладом.",
+        "notify": "Щоб повідомляти про збій резервного копіювання, його відновлення та пропущені файли."
+      }
+    },
+    "vi_VN": {
+      "name": "Sao lưu Git",
+      "description": "Lưu cấu hình nginx trong kho Git, mỗi thay đổi là một commit.",
+      "permission_reasons": {
+        "nginx.config.read": "Để đọc các tệp cấu hình được lưu vào kho của bạn. Khóa riêng và tệp mật khẩu không bao giờ được đưa vào.",
+        "network": "Để kết nối tới máy chủ Git bạn nhập, và không gì khác.",
+        "cron": "Để chạy sao lưu theo lịch bạn đặt.",
+        "notify": "Để báo cho bạn khi sao lưu thất bại, khi hoạt động trở lại và những tệp bị bỏ qua."
+      }
+    },
+    "zh_CN": {
+      "name": "Git 备份",
+      "description": "将 nginx 配置保存到 Git 仓库，每次修改都生成一个提交。",
+      "permission_reasons": {
+        "nginx.config.read": "读取要提交到仓库的配置文件，私钥和密码文件绝不会包含在内。",
+        "network": "仅连接到你填写的 Git 服务器。",
+        "cron": "按你设定的计划执行备份。",
+        "notify": "在备份失败、恢复正常以及有文件被排除时通知你。"
+      }
+    },
+    "zh_TW": {
+      "name": "Git 備份",
+      "description": "將 nginx 設定儲存到 Git 儲存庫，每次修改都產生一個提交。",
+      "permission_reasons": {
+        "nginx.config.read": "讀取要提交到儲存庫的設定檔，私密金鑰和密碼檔絕不會包含在內。",
+        "network": "僅連線到你填寫的 Git 伺服器。",
+        "cron": "依你設定的排程執行備份。",
+        "notify": "在備份失敗、恢復正常以及有檔案被排除時通知你。"
+      }
+    }
+  },
+  "icon_path": "pages/icon.svg",
+  "api_version": 1,
+  "min_nginx_ui_version": "3.1.0",
+  "server": {
+    "executables": {
+      "darwin-amd64": "server/dist/git-backup-darwin-amd64",
+      "darwin-arm64": "server/dist/git-backup-darwin-arm64",
+      "linux-386": "server/dist/git-backup-linux-386",
+      "linux-amd64": "server/dist/git-backup-linux-amd64",
+      "linux-arm": "server/dist/git-backup-linux-arm",
+      "linux-arm64": "server/dist/git-backup-linux-arm64",
+      "linux-loong64": "server/dist/git-backup-linux-loong64",
+      "linux-mips": "server/dist/git-backup-linux-mips",
+      "linux-mips64": "server/dist/git-backup-linux-mips64",
+      "linux-mips64le": "server/dist/git-backup-linux-mips64le",
+      "linux-mipsle": "server/dist/git-backup-linux-mipsle",
+      "linux-riscv64": "server/dist/git-backup-linux-riscv64",
+      "windows-386": "server/dist/git-backup-windows-386.exe",
+      "windows-amd64": "server/dist/git-backup-windows-amd64.exe",
+      "windows-arm64": "server/dist/git-backup-windows-arm64.exe"
+    },
+    "lifecycle": "resident"
+  },
+  "content": {
+    "locales": "locales"
+  },
+  "capabilities": [],
+  "permissions": [
+    "nginx.config.read",
+    "network",
+    "cron",
+    "notify"
+  ],
+  "permission_reasons": {
+    "nginx.config.read": "To read the configuration files that are committed to your repository. Private keys and password files are never included.",
+    "network": "To connect to the Git server you enter, and to nothing else.",
+    "cron": "To run the backup on the schedule you set.",
+    "notify": "To tell you when a backup fails, when it works again and which files are left out."
+  },
+  "events": [
+    "site.saved",
+    "site.renamed",
+    "site.deleted",
+    "nginx.reloaded"
+  ],
+  "settings_schema": {
+    "header": "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx.",
+    "settings": [
+      {
+        "key": "repository_url",
+        "type": "text",
+        "display_name": "Repository URL",
+        "help_text": "https://host/owner/repository.git, or git@host:owner/repository.git for SSH.",
+        "required": true
+      },
+      {
+        "key": "branch",
+        "type": "text",
+        "display_name": "Branch",
+        "help_text": "Created by the first backup when it does not exist.",
+        "default": "main"
+      },
+      {
+        "key": "folder",
+        "type": "text",
+        "display_name": "Folder",
+        "help_text": "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched.",
+        "default": "nginx"
+      },
+      {
+        "key": "username",
+        "type": "text",
+        "display_name": "User name (HTTPS)"
+      },
+      {
+        "key": "token",
+        "type": "secret",
+        "display_name": "Access token (HTTPS)",
+        "help_text": "Needs write access to the contents of this one repository, nothing more.",
+        "bound_to": [
+          "repository_url",
+          "ca_certificate"
+        ]
+      },
+      {
+        "key": "ssh_private_key",
+        "type": "secret",
+        "display_name": "SSH private key",
+        "help_text": "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access.",
+        "bound_to": [
+          "repository_url"
+        ]
+      },
+      {
+        "key": "ssh_passphrase",
+        "type": "secret",
+        "display_name": "SSH key passphrase",
+        "bound_to": [
+          "ssh_private_key"
+        ]
+      },
+      {
+        "key": "ssh_known_hosts",
+        "type": "textarea",
+        "display_name": "SSH host key",
+        "help_text": "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+      },
+      {
+        "key": "ca_certificate",
+        "type": "textarea",
+        "display_name": "CA certificate (HTTPS)",
+        "help_text": "Only for a server with a certificate of a private authority, in PEM format."
+      },
+      {
+        "key": "backup_on_change",
+        "type": "bool",
+        "display_name": "Back up after changes",
+        "help_text": "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit.",
+        "default": true
+      },
+      {
+        "key": "schedule",
+        "type": "text",
+        "display_name": "Schedule",
+        "help_text": "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off.",
+        "default": "0 * * * *"
+      },
+      {
+        "key": "author_name",
+        "type": "text",
+        "display_name": "Commit author name",
+        "default": "Nginx UI"
+      },
+      {
+        "key": "author_email",
+        "type": "text",
+        "display_name": "Commit author email",
+        "default": "nginx-ui@localhost"
+      }
+    ],
+    "test": {
+      "timeout_seconds": 45
+    }
+  }
+}

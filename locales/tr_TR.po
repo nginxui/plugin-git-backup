@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "Özel bir depo kullanın: yapılandırma dosyaları dahili adresler ve yönergelere yazılmış gizli bilgiler içerebilir. Yedekleme tek yönlüdür, depodaki hiçbir şey nginx'e uygulanmaz."
+
+msgid "Repository URL"
+msgstr "Depo URL'si"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git veya SSH için git@host:owner/repository.git."
+
+msgid "Branch"
+msgstr "Dal"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "Yoksa ilk yedeklemede oluşturulur."
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "Depodaki klasör. Her sunucuya ayrı bir klasör verin, örneğin servers/web-1 veya servers/{hostname}. Deponun diğer içeriğine dokunulmaz."
+
+msgid "User name (HTTPS)"
+msgstr "Kullanıcı adı (HTTPS)"
+
+msgid "Access token (HTTPS)"
+msgstr "Erişim belirteci (HTTPS)"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "Yalnızca bu deponun içeriğine yazma erişimi gerekir."
+
+msgid "SSH private key"
+msgstr "SSH özel anahtarı"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "Anahtar dosyasının tamamını yapıştırın. Ayrı bir anahtar kullanın ve açık anahtarını depoya yazma erişimli dağıtım anahtarı olarak ekleyin."
+
+msgid "SSH key passphrase"
+msgstr "SSH anahtarı parolası"
+
+msgid "SSH host key"
+msgstr "SSH ana makine anahtarı"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "Sunucunun doğru sunucu olduğunu kanıtlar. İşletmecisinin yayımladığı SHA256 parmak izini veya known_hosts satırını girin. Sunucunun sunduğu parmak izini görmek için boş bırakıp Test'e basın ve ikisini karşılaştırın."
+
+msgid "CA certificate (HTTPS)"
+msgstr "CA sertifikası (HTTPS)"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "Yalnızca özel bir yetkilinin sertifikasını kullanan sunucular için, PEM biçiminde."
+
+msgid "Back up after changes"
+msgstr "Değişikliklerden sonra yedekle"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "Bir site kaydedildikten veya nginx yeniden yüklendikten yaklaşık on saniye sonra. Birlikte yapılan değişiklikler tek commit olur."
+
+msgid "Schedule"
+msgstr "Zamanlama"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "Beş alanlı cron ifadesi veya @every 30m gibi bir aralık. Nginx UI dışında yapılan değişiklikleri bulur. Kapatmak için boş bırakın."
+
+msgid "Commit author name"
+msgstr "Commit yazarının adı"
+
+msgid "Commit author email"
+msgstr "Commit yazarının e-postası"
+
+msgid "Git backup failed"
+msgstr "Git yedeklemesi başarısız"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "nginx yapılandırması yedeklenmedi. %{reason}"
+
+msgid "Git backup works again"
+msgstr "Git yedeklemesi yeniden çalışıyor"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "nginx yapılandırması %{repository} deposuna yedeklendi."
+
+msgid "Git backup is set up"
+msgstr "Git yedeklemesi kuruldu"
+
+msgid "Files left out of the Git backup"
+msgstr "Git yedeklemesinin dışında bırakılan dosyalar"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "Bu dosyalar depoda değil: %{files}"

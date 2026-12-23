@@ -1,0 +1,15 @@
+.DS_Store
+dist/
+*.tar.gz
+*.test
+*.out
+*.prof
+
+# Built executables
+/git-backup
+/plugin-git-backup
+git-backup-*
+
+# A local workspace with a checkout of the SDK
+go.work
+go.work.sum

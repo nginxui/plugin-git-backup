@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "استخدم مستودعًا خاصًا: قد تحتوي ملفات الإعدادات على عناوين داخلية وأسرار مكتوبة داخل التوجيهات. النسخ في اتجاه واحد، ولا يُطبَّق أي شيء من المستودع على nginx."
+
+msgid "Repository URL"
+msgstr "عنوان URL للمستودع"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git، أو git@host:owner/repository.git لبروتوكول SSH."
+
+msgid "Branch"
+msgstr "الفرع"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "يُنشئه أول نسخ احتياطي إذا لم يكن موجودًا."
+
+msgid "Folder"
+msgstr "المجلد"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "المجلد داخل المستودع. خصص لكل خادم مجلدًا، مثل servers/web-1 أو servers/{hostname}. لا يُمَس باقي محتوى المستودع."
+
+msgid "User name (HTTPS)"
+msgstr "اسم المستخدم (HTTPS)"
+
+msgid "Access token (HTTPS)"
+msgstr "رمز الوصول (HTTPS)"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "يحتاج إلى صلاحية الكتابة في محتوى هذا المستودع فقط، لا أكثر."
+
+msgid "SSH private key"
+msgstr "مفتاح SSH الخاص"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "الصق ملف المفتاح كاملًا. استخدم مفتاحًا مخصصًا وأضف مفتاحه العام إلى المستودع كمفتاح نشر بصلاحية الكتابة."
+
+msgid "SSH key passphrase"
+msgstr "عبارة مرور مفتاح SSH"
+
+msgid "SSH host key"
+msgstr "مفتاح مضيف SSH"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "يثبت أن الخادم هو الصحيح. أدخل بصمة SHA256 أو سطر known_hosts كما نشرها مشغّل الخادم. اتركه فارغًا واضغط على اختبار لعرض البصمة التي يقدمها الخادم، ثم قارن بينهما."
+
+msgid "CA certificate (HTTPS)"
+msgstr "شهادة CA (HTTPS)"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "فقط لخادم شهادته من سلطة خاصة، بصيغة PEM."
+
+msgid "Back up after changes"
+msgstr "نسخ احتياطي بعد التغييرات"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "بعد نحو عشر ثوانٍ من حفظ موقع أو إعادة تحميل nginx. تُجمع التغييرات المتزامنة في إيداع واحد."
+
+msgid "Schedule"
+msgstr "الجدول"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "تعبير cron بخمسة حقول، أو فاصل زمني مثل @every 30m. يكتشف التغييرات التي تتم خارج Nginx UI. اتركه فارغًا لإيقافه."
+
+msgid "Commit author name"
+msgstr "اسم كاتب الإيداع"
+
+msgid "Commit author email"
+msgstr "بريد كاتب الإيداع"
+
+msgid "Git backup failed"
+msgstr "فشل النسخ الاحتياطي إلى Git"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "لم تُنسخ إعدادات nginx احتياطيًا. %{reason}"
+
+msgid "Git backup works again"
+msgstr "عاد النسخ الاحتياطي إلى Git للعمل"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "نُسخت إعدادات nginx احتياطيًا إلى %{repository}."
+
+msgid "Git backup is set up"
+msgstr "تم إعداد النسخ الاحتياطي إلى Git"
+
+msgid "Files left out of the Git backup"
+msgstr "ملفات مستبعدة من النسخ الاحتياطي إلى Git"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "هذه الملفات غير موجودة في المستودع: %{files}"

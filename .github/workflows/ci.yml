@@ -1,0 +1,47 @@
+name: CI
+
+# Runs on every pull request and on main. The tests start real Git servers with
+# the git of the runner.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugin-git-backup
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: plugin-git-backup
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: plugin-git-backup/go.mod
+          cache-dependency-path: plugin-git-backup/go.sum
+
+      - name: gofmt
+        run: |
+          files=$(gofmt -l .)
+          if [ -n "${files}" ]; then
+            echo "gofmt would change:"
+            echo "${files}"
+            exit 1
+          fi
+
+      - run: go vet ./...
+
+      - run: go test -race -count=1 ./...
+
+      - name: Package the runner's platform
+        run: ./build.sh --host-only

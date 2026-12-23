@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "Use un repositorio privado: los archivos de configuración pueden contener direcciones internas y secretos escritos en las directivas. La copia va en un solo sentido, nada del repositorio se aplica a nginx."
+
+msgid "Repository URL"
+msgstr "URL del repositorio"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git, o git@host:owner/repository.git para SSH."
+
+msgid "Branch"
+msgstr "Rama"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "La primera copia la crea si no existe."
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "Carpeta dentro del repositorio. Asigne una propia a cada servidor, por ejemplo servers/web-1 o servers/{hostname}. El resto del repositorio no se toca."
+
+msgid "User name (HTTPS)"
+msgstr "Nombre de usuario (HTTPS)"
+
+msgid "Access token (HTTPS)"
+msgstr "Token de acceso (HTTPS)"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "Solo necesita acceso de escritura al contenido de este repositorio."
+
+msgid "SSH private key"
+msgstr "Clave privada SSH"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "Pegue el archivo de clave completo. Use una clave propia y añada su clave pública al repositorio como clave de despliegue con acceso de escritura."
+
+msgid "SSH key passphrase"
+msgstr "Frase de contraseña de la clave SSH"
+
+msgid "SSH host key"
+msgstr "Clave de host SSH"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "Demuestra que el servidor es el correcto. Introduzca su huella SHA256 o su línea de known_hosts tal como la publica su operador. Déjelo vacío y pulse Probar para ver la huella que presenta el servidor y compare ambas."
+
+msgid "CA certificate (HTTPS)"
+msgstr "Certificado de CA (HTTPS)"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "Solo para un servidor con certificado de una autoridad privada, en formato PEM."
+
+msgid "Back up after changes"
+msgstr "Copiar después de los cambios"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "Unos diez segundos después de guardar un sitio o recargar nginx. Los cambios hechos juntos forman un solo commit."
+
+msgid "Schedule"
+msgstr "Programación"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "Expresión cron de cinco campos, o un intervalo como @every 30m. Detecta los cambios hechos fuera de Nginx UI. Déjelo vacío para desactivarla."
+
+msgid "Commit author name"
+msgstr "Nombre del autor del commit"
+
+msgid "Commit author email"
+msgstr "Correo del autor del commit"
+
+msgid "Git backup failed"
+msgstr "La copia en Git ha fallado"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "No se ha copiado la configuración de nginx. %{reason}"
+
+msgid "Git backup works again"
+msgstr "La copia en Git vuelve a funcionar"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "La configuración de nginx está copiada en %{repository}."
+
+msgid "Git backup is set up"
+msgstr "La copia en Git está configurada"
+
+msgid "Files left out of the Git backup"
+msgstr "Archivos omitidos de la copia en Git"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "Estos archivos no están en el repositorio: %{files}"

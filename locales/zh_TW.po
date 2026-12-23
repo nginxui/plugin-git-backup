@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_TW\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "請使用私有儲存庫：設定檔可能包含內部位址和寫在指令中的密鑰。備份是單向的，儲存庫中的內容不會套用到 nginx。"
+
+msgid "Repository URL"
+msgstr "儲存庫位址"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git，SSH 使用 git@host:owner/repository.git。"
+
+msgid "Branch"
+msgstr "分支"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "不存在時由首次備份建立。"
+
+msgid "Folder"
+msgstr "資料夾"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "儲存庫中的資料夾。請為每台伺服器指定單獨的資料夾，例如 servers/web-1 或 servers/{hostname}。儲存庫中的其他內容不受影響。"
+
+msgid "User name (HTTPS)"
+msgstr "使用者名稱（HTTPS）"
+
+msgid "Access token (HTTPS)"
+msgstr "存取權杖（HTTPS）"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "只需要對這一個儲存庫內容的寫入權限。"
+
+msgid "SSH private key"
+msgstr "SSH 私密金鑰"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "貼上完整的金鑰檔案。請使用專用金鑰，並將其公開金鑰作為具有寫入權限的部署金鑰加入儲存庫。"
+
+msgid "SSH key passphrase"
+msgstr "SSH 金鑰密語"
+
+msgid "SSH host key"
+msgstr "SSH 主機金鑰"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "用於確認伺服器身分。填寫伺服器營運方公布的 SHA256 指紋或 known_hosts 行。留空並點擊「測試」可檢視伺服器出示的指紋，再將兩者比對。"
+
+msgid "CA certificate (HTTPS)"
+msgstr "CA 憑證（HTTPS）"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "僅用於使用私有 CA 憑證的伺服器，PEM 格式。"
+
+msgid "Back up after changes"
+msgstr "修改後備份"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "儲存網站或重新載入 nginx 約十秒後執行。連續的修改合併為一個提交。"
+
+msgid "Schedule"
+msgstr "排程"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "五段式 cron 運算式，或 @every 30m 這樣的間隔。用於發現在 Nginx UI 之外所做的修改。留空則關閉。"
+
+msgid "Commit author name"
+msgstr "提交作者姓名"
+
+msgid "Commit author email"
+msgstr "提交作者信箱"
+
+msgid "Git backup failed"
+msgstr "Git 備份失敗"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "nginx 設定未能備份。%{reason}"
+
+msgid "Git backup works again"
+msgstr "Git 備份已恢復"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "nginx 設定已備份到 %{repository}。"
+
+msgid "Git backup is set up"
+msgstr "Git 備份已就緒"
+
+msgid "Files left out of the Git backup"
+msgstr "未納入 Git 備份的檔案"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "以下檔案不在儲存庫中：%{files}"

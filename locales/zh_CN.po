@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "请使用私有仓库：配置文件可能包含内部地址和写在指令中的密钥。备份是单向的，仓库中的内容不会应用到 nginx。"
+
+msgid "Repository URL"
+msgstr "仓库地址"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git，SSH 使用 git@host:owner/repository.git。"
+
+msgid "Branch"
+msgstr "分支"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "不存在时由首次备份创建。"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "仓库中的文件夹。请为每台服务器指定单独的文件夹，例如 servers/web-1 或 servers/{hostname}。仓库中的其他内容不受影响。"
+
+msgid "User name (HTTPS)"
+msgstr "用户名（HTTPS）"
+
+msgid "Access token (HTTPS)"
+msgstr "访问令牌（HTTPS）"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "只需要对这一个仓库内容的写入权限。"
+
+msgid "SSH private key"
+msgstr "SSH 私钥"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "粘贴完整的密钥文件。请使用专用密钥，并将其公钥作为具有写入权限的部署密钥添加到仓库。"
+
+msgid "SSH key passphrase"
+msgstr "SSH 密钥口令"
+
+msgid "SSH host key"
+msgstr "SSH 主机密钥"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "用于确认服务器身份。填写服务器运营方公布的 SHA256 指纹或 known_hosts 行。留空并点击“测试”可查看服务器出示的指纹，再将两者对比。"
+
+msgid "CA certificate (HTTPS)"
+msgstr "CA 证书（HTTPS）"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "仅用于使用私有 CA 证书的服务器，PEM 格式。"
+
+msgid "Back up after changes"
+msgstr "修改后备份"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "保存站点或重载 nginx 约十秒后执行。连续的修改合并为一个提交。"
+
+msgid "Schedule"
+msgstr "计划"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "五段式 cron 表达式，或 @every 30m 这样的间隔。用于发现在 Nginx UI 之外所做的修改。留空则关闭。"
+
+msgid "Commit author name"
+msgstr "提交作者姓名"
+
+msgid "Commit author email"
+msgstr "提交作者邮箱"
+
+msgid "Git backup failed"
+msgstr "Git 备份失败"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "nginx 配置未能备份。%{reason}"
+
+msgid "Git backup works again"
+msgstr "Git 备份已恢复"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "nginx 配置已备份到 %{repository}。"
+
+msgid "Git backup is set up"
+msgstr "Git 备份已就绪"
+
+msgid "Files left out of the Git backup"
+msgstr "未纳入 Git 备份的文件"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "以下文件不在仓库中：%{files}"

@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi_VN\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "Hãy dùng kho riêng tư: tệp cấu hình có thể chứa địa chỉ nội bộ và bí mật ghi trong các chỉ thị. Sao lưu chỉ đi một chiều, không có gì trong kho được áp dụng cho nginx."
+
+msgid "Repository URL"
+msgstr "URL kho"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git, hoặc git@host:owner/repository.git cho SSH."
+
+msgid "Branch"
+msgstr "Nhánh"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "Được tạo ở lần sao lưu đầu tiên nếu chưa có."
+
+msgid "Folder"
+msgstr "Thư mục"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "Thư mục trong kho. Mỗi máy chủ nên có thư mục riêng, ví dụ servers/web-1 hoặc servers/{hostname}. Nội dung khác của kho không bị động tới."
+
+msgid "User name (HTTPS)"
+msgstr "Tên người dùng (HTTPS)"
+
+msgid "Access token (HTTPS)"
+msgstr "Mã truy cập (HTTPS)"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "Chỉ cần quyền ghi vào nội dung của riêng kho này."
+
+msgid "SSH private key"
+msgstr "Khóa riêng SSH"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "Dán toàn bộ tệp khóa. Hãy dùng khóa riêng cho việc này và thêm khóa công khai vào kho làm khóa triển khai có quyền ghi."
+
+msgid "SSH key passphrase"
+msgstr "Cụm mật khẩu của khóa SSH"
+
+msgid "SSH host key"
+msgstr "Khóa máy chủ SSH"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "Chứng minh đây đúng là máy chủ cần kết nối. Nhập vân tay SHA256 hoặc dòng known_hosts do đơn vị vận hành công bố. Để trống và nhấn Kiểm tra để xem vân tay máy chủ đưa ra, rồi so sánh hai giá trị."
+
+msgid "CA certificate (HTTPS)"
+msgstr "Chứng chỉ CA (HTTPS)"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "Chỉ dành cho máy chủ dùng chứng chỉ của CA riêng, định dạng PEM."
+
+msgid "Back up after changes"
+msgstr "Sao lưu sau khi thay đổi"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "Khoảng mười giây sau khi lưu một trang hoặc tải lại nginx. Các thay đổi cùng lúc gộp thành một commit."
+
+msgid "Schedule"
+msgstr "Lịch"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "Biểu thức cron năm trường, hoặc khoảng thời gian như @every 30m. Phát hiện thay đổi thực hiện ngoài Nginx UI. Để trống để tắt."
+
+msgid "Commit author name"
+msgstr "Tên tác giả commit"
+
+msgid "Commit author email"
+msgstr "Email tác giả commit"
+
+msgid "Git backup failed"
+msgstr "Sao lưu Git thất bại"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "Cấu hình nginx chưa được sao lưu. %{reason}"
+
+msgid "Git backup works again"
+msgstr "Sao lưu Git đã hoạt động trở lại"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "Cấu hình nginx đã được sao lưu vào %{repository}."
+
+msgid "Git backup is set up"
+msgstr "Đã thiết lập sao lưu Git"
+
+msgid "Files left out of the Git backup"
+msgstr "Tệp không được sao lưu vào Git"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "Các tệp này không có trong kho: %{files}"

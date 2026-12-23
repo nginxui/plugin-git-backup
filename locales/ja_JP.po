@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja_JP\n"
+
+msgid "Use a private repository: configuration files can hold internal addresses and secrets written into directives. The backup goes one way, nothing in the repository is applied to nginx."
+msgstr "非公開リポジトリを使用してください。設定ファイルには内部アドレスやディレクティブに書かれた機密情報が含まれることがあります。バックアップは一方向で、リポジトリの内容が nginx に適用されることはありません。"
+
+msgid "Repository URL"
+msgstr "リポジトリ URL"
+
+msgid "https://host/owner/repository.git, or git@host:owner/repository.git for SSH."
+msgstr "https://host/owner/repository.git、SSH の場合は git@host:owner/repository.git。"
+
+msgid "Branch"
+msgstr "ブランチ"
+
+msgid "Created by the first backup when it does not exist."
+msgstr "存在しない場合は最初のバックアップで作成されます。"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+msgid "Folder in the repository. Give every server its own, for example servers/web-1 or servers/{hostname}. Other content of the repository is not touched."
+msgstr "リポジトリ内のフォルダー。サーバーごとに分けてください（例: servers/web-1 または servers/{hostname}）。リポジトリの他の内容には触れません。"
+
+msgid "User name (HTTPS)"
+msgstr "ユーザー名 (HTTPS)"
+
+msgid "Access token (HTTPS)"
+msgstr "アクセストークン (HTTPS)"
+
+msgid "Needs write access to the contents of this one repository, nothing more."
+msgstr "このリポジトリの内容への書き込み権限だけが必要です。"
+
+msgid "SSH private key"
+msgstr "SSH 秘密鍵"
+
+msgid "Paste the whole key file. Use a key of its own and add its public key to the repository as a deploy key with write access."
+msgstr "鍵ファイル全体を貼り付けてください。専用の鍵を使い、その公開鍵を書き込み権限付きのデプロイキーとしてリポジトリに追加してください。"
+
+msgid "SSH key passphrase"
+msgstr "SSH 鍵のパスフレーズ"
+
+msgid "SSH host key"
+msgstr "SSH ホスト鍵"
+
+msgid "Proves that the server is the right one. Enter its SHA256 fingerprint or known_hosts line as published by its operator. Leave it empty and press Test to see the fingerprint the server presents, then compare the two."
+msgstr "正しいサーバーであることを確認します。運営者が公開している SHA256 フィンガープリントまたは known_hosts の行を入力してください。空のままテストを押すとサーバーが提示するフィンガープリントが表示されるので、両者を照合してください。"
+
+msgid "CA certificate (HTTPS)"
+msgstr "CA 証明書 (HTTPS)"
+
+msgid "Only for a server with a certificate of a private authority, in PEM format."
+msgstr "プライベート認証局の証明書を使うサーバーの場合のみ、PEM 形式で入力します。"
+
+msgid "Back up after changes"
+msgstr "変更後にバックアップ"
+
+msgid "About ten seconds after a site is saved or nginx is reloaded. Changes made together become one commit."
+msgstr "サイトの保存または nginx の再読み込みから約 10 秒後に実行します。まとめて行った変更は 1 つのコミットになります。"
+
+msgid "Schedule"
+msgstr "スケジュール"
+
+msgid "Cron expression with five fields, or an interval such as @every 30m. Finds changes made outside Nginx UI. Leave empty to turn it off."
+msgstr "5 フィールドの cron 式、または @every 30m のような間隔。Nginx UI の外で行われた変更を検出します。空にすると無効になります。"
+
+msgid "Commit author name"
+msgstr "コミット作成者の名前"
+
+msgid "Commit author email"
+msgstr "コミット作成者のメール"
+
+msgid "Git backup failed"
+msgstr "Git バックアップに失敗しました"
+
+msgid "The nginx configuration was not backed up. %{reason}"
+msgstr "nginx の設定はバックアップされませんでした。%{reason}"
+
+msgid "Git backup works again"
+msgstr "Git バックアップが復旧しました"
+
+msgid "The nginx configuration is backed up to %{repository}."
+msgstr "nginx の設定を %{repository} にバックアップしました。"
+
+msgid "Git backup is set up"
+msgstr "Git バックアップを設定しました"
+
+msgid "Files left out of the Git backup"
+msgstr "Git バックアップから除外されたファイル"
+
+msgid "These files are not in the repository: %{files}"
+msgstr "次のファイルはリポジトリにありません: %{files}"
