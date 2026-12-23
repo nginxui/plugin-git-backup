@@ -281,9 +281,8 @@ func TestOutageIsReportedOnce(t *testing.T) {
 	r := start(t, host, dir, values(server))
 	failed := []string{"error: Git backup failed"}
 	eventually(t, "the failure notification", func() bool { return slices.Equal(host.told(), failed) })
-	if st := loadState(r.stateFile); st.Failures != 2 {
-		t.Fatalf("reported after %d failures, want 2", st.Failures)
-	}
+	// The state is saved after the notification.
+	eventually(t, "the second failure in the state", func() bool { return loadState(r.stateFile).Failures == 2 })
 	for range 3 {
 		before := loadState(r.stateFile).Failures
 		r.Now()
