@@ -1,7 +1,7 @@
 {
   "id": "com.nginxui.git-backup",
   "name": "Git Backup",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Keep the nginx configuration in a Git repository, with a commit for every change.",
   "i18n": {
     "ar": {
