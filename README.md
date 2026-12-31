@@ -120,14 +120,17 @@ container that is the container id unless you set a host name, so set one
 | SSH key passphrase | `ssh_passphrase` | | Only for an encrypted key. |
 | SSH host key | `ssh_known_hosts` | | See [The SSH host key](#the-ssh-host-key). |
 | CA certificate (HTTPS) | `ca_certificate` | | Trusted in addition to those of the system. |
+| HTTP proxy | `http_proxy` | | Optional proxy URL for HTTP(S) Git requests, for example `http://proxy.example.com:8080`. Use only a trusted proxy. Proxy authentication is not supported; usernames and passwords in proxy URLs are rejected. Stored as a secret. |
 | Back up after changes | `backup_on_change` | on | Also covers nginx reloads. |
 | Schedule | `schedule` | `0 * * * *` | Five field cron expression or `@every <duration>`, at least one minute. Empty turns it off. |
 | Commit author name | `author_name` | `Nginx UI` | |
 | Commit author email | `author_email` | `nginx-ui@localhost` | |
 
-When you change the repository URL, Nginx UI asks for the token or key again.
-That way nobody can send a stored secret to another server. When you move from
-HTTPS to SSH or back, clear the secret you no longer need.
+When you change the repository URL, Nginx UI asks for the token, proxy URL or
+key again. Changing the proxy URL also requires the token again. That way
+nobody can send a stored secret to another server or proxy. When you move from
+HTTPS to SSH or back, clear the secret you no longer need. The HTTP proxy
+setting does not apply to SSH connections.
 
 **Back up now:** reload nginx in Nginx UI. The backup follows after ten seconds.
 
@@ -136,7 +139,7 @@ HTTPS to SSH or back, clear the secret you no longer need.
 | Permission | Why it is needed |
 | --- | --- |
 | `nginx.config.read` | To read the configuration files. |
-| `network` | To connect to the Git server you enter. The plugin contacts nothing else. |
+| `network` | To connect to the Git server you enter, through your proxy if you set one. The plugin contacts nothing else. |
 | `cron` | To run on the schedule you set. |
 | `notify` | To tell you about failures, recoveries and files that are left out. |
 

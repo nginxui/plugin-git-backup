@@ -93,3 +93,9 @@ msgstr "Файлы, не вошедшие в копию в Git"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "Этих файлов нет в репозитории: %{files}"
+
+msgid "HTTP proxy"
+msgstr "HTTP-прокси"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "Необязательный URL прокси для запросов Git по HTTP(S), например http://proxy.example.com:8080. Используйте только доверенный прокси. Аутентификация на прокси не поддерживается."

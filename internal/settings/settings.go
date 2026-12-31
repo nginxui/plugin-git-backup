@@ -27,6 +27,7 @@ const (
 	KeyFolder      = "folder"
 	KeyUsername    = "username"
 	KeyToken       = "token"
+	KeyHTTPProxy   = "http_proxy"
 	KeyPrivateKey  = "ssh_private_key"
 	KeyPassphrase  = "ssh_passphrase"
 	KeyHostKeys    = "ssh_known_hosts"
@@ -72,6 +73,8 @@ type Settings struct {
 	Folder string
 
 	Token string
+	// HTTPProxy is the proxy URL for HTTP(S) Git requests.
+	HTTPProxy string
 	// CA holds additional PEM certificates HTTPS servers may be signed by.
 	CA []byte
 
@@ -113,6 +116,7 @@ func Parse(values map[string]any) (Settings, error) {
 	s := Settings{
 		URL:         strings.TrimSpace(r.text(KeyURL, "")),
 		Token:       strings.TrimSpace(r.text(KeyToken, "")),
+		HTTPProxy:   strings.TrimSpace(r.text(KeyHTTPProxy, "")),
 		OnChange:    r.flag(KeyOnChange, true),
 		AuthorName:  strings.TrimSpace(r.text(KeyAuthorName, DefaultAuthorName)),
 		AuthorEmail: strings.TrimSpace(r.text(KeyAuthorEmail, DefaultAuthorEmail)),
@@ -132,6 +136,14 @@ func Parse(values map[string]any) (Settings, error) {
 		if secret != "" {
 			s.secrets = append(s.secrets, secret)
 		}
+	}
+	if s.HTTPProxy != "" {
+		proxyURL, err := checkHTTPProxy(s.HTTPProxy)
+		if err != nil {
+			return Settings{}, err
+		}
+		s.HTTPProxy = proxyURL.String()
+		s.secrets = append(s.secrets, s.HTTPProxy)
 	}
 	if s.URL == "" {
 		return s, nil
@@ -247,6 +259,24 @@ func (s *Settings) parseURL(username string) error {
 		return sdk.InvalidConfig(KeyUsername, "The user name must not contain a colon.")
 	}
 	return nil
+}
+
+func checkHTTPProxy(text string) (*url.URL, error) {
+	u, err := url.Parse(text)
+	if err != nil || u.Hostname() == "" {
+		return nil, sdk.InvalidConfig(KeyHTTPProxy, "Enter a proxy URL such as http://proxy.example.com:8080.")
+	}
+	if u.User != nil {
+		return nil, sdk.InvalidConfig(KeyHTTPProxy, "The proxy URL must not contain a username or password.")
+	}
+	if u.Scheme != "http" && u.Scheme != "https" {
+		return nil, sdk.InvalidConfig(KeyHTTPProxy, "Only http:// and https:// proxy addresses are supported.")
+	}
+	if u.RawQuery != "" || u.Fragment != "" || (u.Path != "" && u.Path != "/") {
+		return nil, sdk.InvalidConfig(KeyHTTPProxy, "Enter only the proxy server address, without path, ? or #.")
+	}
+	u.Path = ""
+	return u, nil
 }
 
 // checkBranch applies the rules of git check-ref-format to a branch name.

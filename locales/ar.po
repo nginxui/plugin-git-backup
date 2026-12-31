@@ -93,3 +93,9 @@ msgstr "ملفات مستبعدة من النسخ الاحتياطي إلى Git"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "هذه الملفات غير موجودة في المستودع: %{files}"
+
+msgid "HTTP proxy"
+msgstr "وكيل HTTP"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "عنوان URL اختياري للوكيل لطلبات Git عبر HTTP(S)، مثل http://proxy.example.com:8080. استخدم وكيلًا موثوقًا فقط. مصادقة الوكيل غير مدعومة."

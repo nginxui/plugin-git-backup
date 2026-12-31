@@ -8,10 +8,13 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/http/httputil"
+	"net/url"
 	"os"
 	"path/filepath"
 	"reflect"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -133,6 +136,49 @@ func TestBackupLifecycle(t *testing.T) {
 	if n := remote.Commits("main"); n != 4 {
 		t.Fatalf("%d commits, want 4", n)
 	}
+}
+
+func TestBackupThroughHTTPProxy(t *testing.T) {
+	remote := gittest.New(t)
+	remote.Push("main", "initial", map[string]string{"README.md": "initial"})
+	server := remote.ServeHTTP(false)
+	target, err := url.Parse(server.Server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var receiveInfo, uploadInfo, receivePost atomic.Int64
+	reverse := httputil.NewSingleHostReverseProxy(target)
+	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.Method == http.MethodGet && r.URL.Query().Get("service") == "git-receive-pack":
+			receiveInfo.Add(1)
+		case r.Method == http.MethodGet && r.URL.Query().Get("service") == "git-upload-pack":
+			uploadInfo.Add(1)
+		case r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/git-receive-pack"):
+			receivePost.Add(1)
+		}
+		reverse.ServeHTTP(w, r)
+	}))
+	defer proxy.Close()
+
+	s := httpSettings(t, server.URL, map[string]any{settings.KeyHTTPProxy: proxy.URL})
+	conn := NewConn(s)
+	if _, err := Check(t.Context(), conn); err != nil {
+		t.Fatalf("check through proxy: %v", err)
+	}
+	if receiveInfo.Load() == 0 {
+		t.Fatal("connection check did not reach the proxy")
+	}
+
+	mustBackup(t, NewRepo(filepath.Join(t.TempDir(), "clone")), conn, job(s, map[string]string{"nginx.conf": "events {}"}))
+	if uploadInfo.Load() == 0 {
+		t.Error("fetch did not reach the proxy")
+	}
+	if receivePost.Load() == 0 {
+		t.Error("git-receive-pack POST did not reach the proxy")
+	}
+	expectFiles(t, remote, "main", map[string]string{"README.md": "initial", "nginx/nginx.conf": "events {}"})
 }
 
 func TestBackupKeepsForeignContent(t *testing.T) {

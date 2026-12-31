@@ -72,6 +72,7 @@ func explain(err error, s settings.Settings) error {
 		verify    *tls.CertificateVerificationError
 		dns       *net.DNSError
 		netErr    net.Error
+		proxyErr  *net.OpError
 	)
 	// go-git wraps some errors in a type that does not unwrap.
 	var opaque *plumbing.UnexpectedError
@@ -82,6 +83,8 @@ func explain(err error, s settings.Settings) error {
 	switch {
 	case errors.Is(err, context.Canceled):
 		return temporary("The backup was interrupted.")
+	case errors.As(err, &proxyErr) && proxyErr.Op == "proxyconnect":
+		return &Failure{Field: settings.KeyHTTPProxy, Temporary: true, Message: "The HTTP proxy could not be reached. Check the proxy address and network connection."}
 	case errors.Is(err, context.DeadlineExceeded):
 		return temporary("The Git server did not answer in time.")
 	case errors.Is(err, errTooLarge):

@@ -93,3 +93,9 @@ msgstr "File esclusi dal backup su Git"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "Questi file non sono nel repository: %{files}"
+
+msgid "HTTP proxy"
+msgstr "Proxy HTTP"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "URL facoltativo del proxy per le richieste Git tramite HTTP(S), ad esempio http://proxy.example.com:8080. Utilizzare solo un proxy attendibile. L'autenticazione del proxy non è supportata."

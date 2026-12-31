@@ -48,7 +48,7 @@ func TestFormMatchesTheCode(t *testing.T) {
 	m := readManifest(t)
 	defaults := map[string]any{
 		settings.KeyURL: nil, settings.KeyBranch: settings.DefaultBranch, settings.KeyFolder: settings.DefaultFolder,
-		settings.KeyUsername: nil, settings.KeyToken: nil, settings.KeyPrivateKey: nil, settings.KeyPassphrase: nil,
+		settings.KeyUsername: nil, settings.KeyToken: nil, settings.KeyHTTPProxy: nil, settings.KeyPrivateKey: nil, settings.KeyPassphrase: nil,
 		settings.KeyHostKeys: nil, settings.KeyCA: nil, settings.KeyOnChange: true, settings.KeySchedule: settings.DefaultSchedule,
 		settings.KeyAuthorName: settings.DefaultAuthorName, settings.KeyAuthorEmail: settings.DefaultAuthorEmail,
 	}
@@ -63,6 +63,16 @@ func TestFormMatchesTheCode(t *testing.T) {
 		// Without bound_to a stored secret could be sent anywhere by a save.
 		if field.Type == "secret" && len(field.BoundTo) == 0 {
 			t.Errorf("the secret %s is bound to nothing", field.Key)
+		}
+		switch field.Key {
+		case settings.KeyHTTPProxy:
+			if field.Type != "secret" || !slices.Contains(field.BoundTo, settings.KeyURL) {
+				t.Error("the HTTP proxy must be a secret bound to the repository URL")
+			}
+		case settings.KeyToken:
+			if !slices.Contains(field.BoundTo, settings.KeyHTTPProxy) {
+				t.Error("the token must be bound to the HTTP proxy")
+			}
 		}
 	}
 	if !slices.Equal(m.Events, changeEvents) {

@@ -93,3 +93,9 @@ msgstr "Git yedeklemesinin dışında bırakılan dosyalar"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "Bu dosyalar depoda değil: %{files}"
+
+msgid "HTTP proxy"
+msgstr "HTTP vekil sunucusu"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "HTTP(S) Git istekleri için isteğe bağlı vekil sunucu URL'si, örneğin http://proxy.example.com:8080. Yalnızca güvenilir bir vekil sunucu kullanın. Vekil sunucu kimlik doğrulaması desteklenmez."

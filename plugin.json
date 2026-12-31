@@ -9,7 +9,7 @@
       "description": "احتفظ بإعدادات nginx في مستودع Git، مع إيداع لكل تغيير.",
       "permission_reasons": {
         "nginx.config.read": "لقراءة ملفات الإعدادات التي تُودَع في مستودعك. لا تُضمَّن المفاتيح الخاصة ولا ملفات كلمات المرور أبدًا.",
-        "network": "للاتصال بخادم Git الذي تدخله، ولا شيء سواه.",
+        "network": "للاتصال بخادم Git الذي تدخله، عبر الوكيل إن قمت بإعداده، ولا شيء سواه.",
         "cron": "لتشغيل النسخ الاحتياطي وفق الجدول الذي تحدده.",
         "notify": "لإعلامك عند فشل النسخ الاحتياطي، وعند عودته للعمل، وبالملفات المستبعدة."
       }
@@ -19,7 +19,7 @@
       "description": "Bewahrt die nginx-Konfiguration in einem Git-Repository auf, mit einem Commit für jede Änderung.",
       "permission_reasons": {
         "nginx.config.read": "Um die Konfigurationsdateien zu lesen, die in Ihr Repository übernommen werden. Private Schlüssel und Passwortdateien sind nie dabei.",
-        "network": "Um sich mit dem von Ihnen angegebenen Git-Server zu verbinden, und mit nichts anderem.",
+        "network": "Um sich mit dem von Ihnen angegebenen Git-Server zu verbinden, über Ihren Proxy, falls Sie einen festlegen, und mit nichts anderem.",
         "cron": "Um das Backup nach Ihrem Zeitplan auszuführen.",
         "notify": "Um Ihnen mitzuteilen, wenn ein Backup fehlschlägt, wieder funktioniert oder Dateien ausgelassen werden."
       }
@@ -29,7 +29,7 @@
       "description": "Guarda la configuración de nginx en un repositorio Git, con un commit por cada cambio.",
       "permission_reasons": {
         "nginx.config.read": "Para leer los archivos de configuración que se guardan en su repositorio. Las claves privadas y los archivos de contraseñas nunca se incluyen.",
-        "network": "Para conectarse al servidor Git que usted indique, y a ningún otro.",
+        "network": "Para conectarse al servidor Git que usted indique, a través de su proxy si configura uno, y a ningún otro.",
         "cron": "Para ejecutar la copia de seguridad con la programación que defina.",
         "notify": "Para avisarle cuando una copia falla, cuando vuelve a funcionar y qué archivos se omiten."
       }
@@ -39,7 +39,7 @@
       "description": "Conserve la configuration nginx dans un dépôt Git, avec un commit pour chaque modification.",
       "permission_reasons": {
         "nginx.config.read": "Pour lire les fichiers de configuration enregistrés dans votre dépôt. Les clés privées et les fichiers de mots de passe ne sont jamais inclus.",
-        "network": "Pour se connecter au serveur Git que vous indiquez, et à rien d'autre.",
+        "network": "Pour se connecter au serveur Git que vous indiquez, par votre proxy si vous en configurez un, et à rien d'autre.",
         "cron": "Pour lancer la sauvegarde selon la planification que vous définissez.",
         "notify": "Pour vous signaler l'échec d'une sauvegarde, son rétablissement et les fichiers exclus."
       }
@@ -49,7 +49,7 @@
       "description": "Conserva la configurazione di nginx in un repository Git, con un commit per ogni modifica.",
       "permission_reasons": {
         "nginx.config.read": "Per leggere i file di configurazione salvati nel repository. Le chiavi private e i file delle password non vengono mai inclusi.",
-        "network": "Per connettersi al server Git indicato, e a nient'altro.",
+        "network": "Per connettersi al server Git indicato, tramite il proxy se configurato, e a nient'altro.",
         "cron": "Per eseguire il backup secondo la pianificazione impostata.",
         "notify": "Per avvisare quando un backup non riesce, quando torna a funzionare e quali file sono esclusi."
       }
@@ -59,7 +59,7 @@
       "description": "nginx の設定を Git リポジトリに保存し、変更のたびにコミットします。",
       "permission_reasons": {
         "nginx.config.read": "リポジトリにコミットする設定ファイルを読み取ります。秘密鍵とパスワードファイルは決して含まれません。",
-        "network": "入力した Git サーバーにのみ接続します。",
+        "network": "入力した Git サーバーにのみ接続します。プロキシを設定した場合はそれを経由します。",
         "cron": "設定したスケジュールでバックアップを実行します。",
         "notify": "バックアップの失敗、復旧、除外されたファイルをお知らせします。"
       }
@@ -69,7 +69,7 @@
       "description": "nginx 설정을 Git 저장소에 보관하고 변경할 때마다 커밋합니다.",
       "permission_reasons": {
         "nginx.config.read": "저장소에 커밋할 설정 파일을 읽습니다. 개인 키와 비밀번호 파일은 절대 포함되지 않습니다.",
-        "network": "입력한 Git 서버에만 연결합니다.",
+        "network": "입력한 Git 서버에만 연결하며, 프록시를 설정한 경우 이를 통해 연결합니다.",
         "cron": "설정한 일정에 따라 백업을 실행합니다.",
         "notify": "백업 실패, 복구, 제외된 파일을 알려 드립니다."
       }
@@ -79,7 +79,7 @@
       "description": "Guarda a configuração do nginx num repositório Git, com um commit por cada alteração.",
       "permission_reasons": {
         "nginx.config.read": "Para ler os ficheiros de configuração guardados no seu repositório. As chaves privadas e os ficheiros de palavras-passe nunca são incluídos.",
-        "network": "Para se ligar ao servidor Git que indicar, e a mais nenhum.",
+        "network": "Para se ligar ao servidor Git que indicar, através do proxy se configurar um, e a mais nenhum.",
         "cron": "Para executar a cópia de segurança no agendamento que definir.",
         "notify": "Para o avisar quando uma cópia falha, quando volta a funcionar e que ficheiros ficam de fora."
       }
@@ -89,7 +89,7 @@
       "description": "Хранит конфигурацию nginx в репозитории Git и создаёт коммит при каждом изменении.",
       "permission_reasons": {
         "nginx.config.read": "Чтобы читать файлы конфигурации, которые сохраняются в вашем репозитории. Закрытые ключи и файлы паролей никогда не включаются.",
-        "network": "Чтобы подключаться к указанному вами серверу Git и ни к чему другому.",
+        "network": "Чтобы подключаться только к указанному вами серверу Git, через прокси, если он настроен.",
         "cron": "Чтобы запускать резервное копирование по заданному вами расписанию.",
         "notify": "Чтобы сообщать о сбое резервного копирования, его восстановлении и пропущенных файлах."
       }
@@ -99,7 +99,7 @@
       "description": "nginx yapılandırmasını bir Git deposunda saklar ve her değişiklik için bir commit oluşturur.",
       "permission_reasons": {
         "nginx.config.read": "Deponuza kaydedilen yapılandırma dosyalarını okumak için. Özel anahtarlar ve parola dosyaları asla dahil edilmez.",
-        "network": "Yalnızca girdiğiniz Git sunucusuna bağlanmak için.",
+        "network": "Yalnızca girdiğiniz Git sunucusuna, ayarladıysanız vekil sunucunuz üzerinden bağlanmak için.",
         "cron": "Yedeklemeyi belirlediğiniz zamanlamaya göre çalıştırmak için.",
         "notify": "Yedekleme başarısız olduğunda, yeniden çalıştığında ve hangi dosyaların dışarıda bırakıldığını bildirmek için."
       }
@@ -109,7 +109,7 @@
       "description": "Зберігає конфігурацію nginx у репозиторії Git і створює коміт після кожної зміни.",
       "permission_reasons": {
         "nginx.config.read": "Щоб читати файли конфігурації, які зберігаються у вашому репозиторії. Закриті ключі та файли паролів ніколи не включаються.",
-        "network": "Щоб підключатися до вказаного вами сервера Git і ні до чого іншого.",
+        "network": "Щоб підключатися лише до вказаного вами сервера Git, через проксі, якщо його налаштовано.",
         "cron": "Щоб запускати резервне копіювання за вказаним вами розкладом.",
         "notify": "Щоб повідомляти про збій резервного копіювання, його відновлення та пропущені файли."
       }
@@ -119,7 +119,7 @@
       "description": "Lưu cấu hình nginx trong kho Git, mỗi thay đổi là một commit.",
       "permission_reasons": {
         "nginx.config.read": "Để đọc các tệp cấu hình được lưu vào kho của bạn. Khóa riêng và tệp mật khẩu không bao giờ được đưa vào.",
-        "network": "Để kết nối tới máy chủ Git bạn nhập, và không gì khác.",
+        "network": "Để chỉ kết nối tới máy chủ Git bạn nhập, thông qua proxy nếu bạn thiết lập.",
         "cron": "Để chạy sao lưu theo lịch bạn đặt.",
         "notify": "Để báo cho bạn khi sao lưu thất bại, khi hoạt động trở lại và những tệp bị bỏ qua."
       }
@@ -129,7 +129,7 @@
       "description": "将 nginx 配置保存到 Git 仓库，每次修改都生成一个提交。",
       "permission_reasons": {
         "nginx.config.read": "读取要提交到仓库的配置文件，私钥和密码文件绝不会包含在内。",
-        "network": "仅连接到你填写的 Git 服务器。",
+        "network": "仅连接到你填写的 Git 服务器；如果设置了代理，则通过代理连接。",
         "cron": "按你设定的计划执行备份。",
         "notify": "在备份失败、恢复正常以及有文件被排除时通知你。"
       }
@@ -139,7 +139,7 @@
       "description": "將 nginx 設定儲存到 Git 儲存庫，每次修改都產生一個提交。",
       "permission_reasons": {
         "nginx.config.read": "讀取要提交到儲存庫的設定檔，私密金鑰和密碼檔絕不會包含在內。",
-        "network": "僅連線到你填寫的 Git 伺服器。",
+        "network": "僅連線到你填寫的 Git 伺服器；如果設定了代理伺服器，則透過代理伺服器連線。",
         "cron": "依你設定的排程執行備份。",
         "notify": "在備份失敗、恢復正常以及有檔案被排除時通知你。"
       }
@@ -180,7 +180,7 @@
   ],
   "permission_reasons": {
     "nginx.config.read": "To read the configuration files that are committed to your repository. Private keys and password files are never included.",
-    "network": "To connect to the Git server you enter, and to nothing else.",
+    "network": "To connect to the Git server you enter, through your proxy if you set one, and to nothing else.",
     "cron": "To run the backup on the schedule you set.",
     "notify": "To tell you when a backup fails, when it works again and which files are left out."
   },
@@ -226,7 +226,8 @@
         "help_text": "Needs write access to the contents of this one repository, nothing more.",
         "bound_to": [
           "repository_url",
-          "ca_certificate"
+          "ca_certificate",
+          "http_proxy"
         ]
       },
       {
@@ -257,6 +258,15 @@
         "type": "textarea",
         "display_name": "CA certificate (HTTPS)",
         "help_text": "Only for a server with a certificate of a private authority, in PEM format."
+      },
+      {
+        "key": "http_proxy",
+        "type": "secret",
+        "display_name": "HTTP proxy",
+        "help_text": "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported.",
+        "bound_to": [
+          "repository_url"
+        ]
       },
       {
         "key": "backup_on_change",

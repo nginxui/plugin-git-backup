@@ -93,3 +93,9 @@ msgstr "未納入 Git 備份的檔案"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "以下檔案不在儲存庫中：%{files}"
+
+msgid "HTTP proxy"
+msgstr "HTTP 代理伺服器"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "用於 HTTP(S) Git 請求的代理伺服器位址，選填，例如 http://proxy.example.com:8080。請僅使用可信任的代理伺服器。不支援代理伺服器驗證。"

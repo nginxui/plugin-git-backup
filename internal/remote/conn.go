@@ -96,6 +96,13 @@ func (c *Conn) auth(ctx context.Context) (transport.AuthMethod, error) {
 // forget drops the pinned host key, so the next connection checks it anew.
 func (c *Conn) forget() { c.hostKey = nil }
 
+func (c *Conn) proxyOptions() transport.ProxyOptions {
+	if c.settings.SSH || c.settings.HTTPProxy == "" {
+		return transport.ProxyOptions{}
+	}
+	return transport.ProxyOptions{URL: c.settings.HTTPProxy}
+}
+
 // sshAuth logs in with a key on a server with one known host key.
 type sshAuth struct {
 	user    string

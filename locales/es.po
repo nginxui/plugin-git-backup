@@ -93,3 +93,9 @@ msgstr "Archivos omitidos de la copia en Git"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "Estos archivos no están en el repositorio: %{files}"
+
+msgid "HTTP proxy"
+msgstr "Proxy HTTP"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "URL opcional del proxy para las solicitudes Git por HTTP(S), por ejemplo http://proxy.example.com:8080. Utilice solo un proxy de confianza. No se admite la autenticación del proxy."

@@ -128,6 +128,7 @@ func advertised(ctx context.Context, conn *Conn) (map[string]plumbing.Hash, erro
 		return nil, permanent(settings.KeyURL, "The repository URL is not a valid address.")
 	}
 	endpoint.CaBundle = conn.settings.CA
+	endpoint.Proxy = conn.proxyOptions()
 	return bounded(ctx, func() (map[string]plumbing.Hash, error) {
 		c, err := client.NewClient(endpoint)
 		if err != nil {
@@ -255,12 +256,13 @@ func fetch(ctx context.Context, remote *git.Remote, st *store, conn *Conn) (plum
 	spec := config.RefSpec("+" + string(plumbing.NewBranchReferenceName(s.Branch)) + ":" + string(local))
 	_, err = bounded(ctx, func() (struct{}, error) {
 		return struct{}{}, remote.FetchContext(ctx, &git.FetchOptions{
-			RemoteName: remoteName,
-			RefSpecs:   []config.RefSpec{spec},
-			Depth:      1,
-			Auth:       auth,
-			Tags:       git.NoTags,
-			CABundle:   s.CA,
+			RemoteName:   remoteName,
+			RefSpecs:     []config.RefSpec{spec},
+			Depth:        1,
+			Auth:         auth,
+			Tags:         git.NoTags,
+			CABundle:     s.CA,
+			ProxyOptions: conn.proxyOptions(),
 		})
 	})
 	switch {
@@ -287,10 +289,11 @@ func push(ctx context.Context, remote *git.Remote, conn *Conn, commit plumbing.H
 	spec := config.RefSpec(commit.String() + ":" + string(plumbing.NewBranchReferenceName(branch)))
 	_, err = bounded(ctx, func() (struct{}, error) {
 		return struct{}{}, remote.PushContext(ctx, &git.PushOptions{
-			RemoteName: remoteName,
-			RefSpecs:   []config.RefSpec{spec},
-			Auth:       auth,
-			CABundle:   conn.settings.CA,
+			RemoteName:   remoteName,
+			RefSpecs:     []config.RefSpec{spec},
+			Auth:         auth,
+			CABundle:     conn.settings.CA,
+			ProxyOptions: conn.proxyOptions(),
 		})
 	})
 	if errors.Is(err, git.NoErrAlreadyUpToDate) {
